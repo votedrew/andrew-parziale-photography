@@ -75,10 +75,11 @@ body.home { background: #0b0b0b; color: #f2f2f2; height: 100%; }
   width: 32px; height: 32px;
   display: block;
   line-height: 0;
-  transition: transform .2s;
+  opacity: .4;
+  transition: transform .2s, opacity .2s;
   filter: drop-shadow(0 1px 6px rgba(0,0,0,.35));
 }
-.hero-social a:hover, .hero-social a:focus-visible { transform: scale(1.08); }
+.hero-social a:hover, .hero-social a:focus-visible { opacity: 1; transform: scale(1.08); }
 .hero-social img { width: 32px; height: 32px; display: block; }
 
 @media (max-width: 640px) {
