@@ -361,14 +361,28 @@ body.contact { background: #0b0b0b; color: #f2f2f2; }
 }
 .platforms a:hover, .platforms a:focus-visible { background: #f2f2f2; color: #111; }
 
-/* Music page: album art background, platform icons */
+/* Music page: whole album cover, blurred copy fills the rest of the frame */
 .music .hero-frame {
-  background:
-    linear-gradient(to bottom, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 24%),
-    url("../images/cool.jpg") center 62% / cover no-repeat,
-    #0d0d10;
+  background: #0d0d10;
+  isolation: isolate;
   place-items: start center;
   padding-top: clamp(64px, 9vh, 96px);
+}
+.music .hero-frame::before,
+.music .hero-frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.music .hero-frame::before {
+  inset: -60px;
+  background: url("../images/cool.jpg") center / cover no-repeat;
+  filter: blur(40px) brightness(.5) saturate(1.1);
+}
+.music .hero-frame::after {
+  inset: 0;
+  background: url("../images/cool.jpg") center / contain no-repeat;
 }
 .music .platforms { display: flex; gap: clamp(22px, 3vw, 36px); width: auto; margin: 0; justify-content: center; align-items: center; }
 .music .platforms a { padding: 0; border: 0; background: none; line-height: 0; transition: transform .2s; filter: drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
@@ -379,9 +393,6 @@ body.contact { background: #0b0b0b; color: #f2f2f2; }
 /* the Spotify bars are cut out; fill them white like the official icon */
 .music .platforms .ic-sp { border-radius: 50%; background: radial-gradient(circle, #fff 0 88%, transparent 89%); }
 @media (max-width: 640px) {
-  .music .hero-frame {
-    /* phone: show the whole square cover so COOL stays readable */
-    background: url("../images/cool.jpg") center 58% / 100% auto no-repeat, #0d0d10;
-    padding-top: 96px;
-  }
+  .music .hero-frame { padding-top: 96px; }
+  .music .hero-frame::after { inset: 0; background: url("../images/cool.jpg") center 58% / 100% auto no-repeat; }
 }
