@@ -72,14 +72,14 @@ body.home { background: #0b0b0b; color: #f2f2f2; height: 100%; }
   gap: 10px;
 }
 .hero-social a {
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  background: #f2f2f2;
-  color: #111;
-  display: grid;
-  place-items: center;
+  width: 32px; height: 32px;
+  display: block;
+  line-height: 0;
+  transition: transform .2s;
+  filter: drop-shadow(0 1px 6px rgba(0,0,0,.35));
 }
-.hero-social svg { width: 16px; height: 16px; }
+.hero-social a:hover, .hero-social a:focus-visible { transform: scale(1.08); }
+.hero-social img { width: 32px; height: 32px; display: block; }
 
 @media (max-width: 640px) {
   .hero-frame::after {
